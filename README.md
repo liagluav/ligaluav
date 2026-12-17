@@ -1,0 +1,39 @@
+# LPS — Liga de Pilotos Simulados
+
+Proyecto Next.js preparado para desplegar en Vercel. Diseño inspirado en la grabación facilitada por el usuario, con una estética de simracing oscura, acentos rojos/naranjas y mejoras de navegación y adaptación móvil.
+
+## Incluye
+- Inicio y páginas: Inscripciones, Ranking & Safety, Resultados, Calendario y Comisario Deportivo.
+- Navegación responsive, buscador de pilotos y formularios validados.
+- API `/api/submit` preparada para reenviar inscripciones y denuncias a un webhook.
+- Datos de ranking claramente marcados como DEMO; resultados y fechas pendientes de confirmación.
+
+## Requisitos
+Node.js 20.9 o superior y npm.
+
+## Ejecutar en tu computadora
+1. Descomprimí el ZIP.
+2. Abrí una terminal dentro de la carpeta del proyecto.
+3. Ejecutá `npm install`.
+4. Ejecutá `npm run dev`.
+5. Abrí http://localhost:3000.
+
+## Publicar en Vercel
+1. Subí todos los archivos a un repositorio nuevo de GitHub.
+2. En Vercel elegí **Add New → Project** e importá ese repositorio.
+3. Dejá Framework Preset en **Next.js** y presioná **Deploy**.
+4. Cada cambio que subas a GitHub generará un nuevo despliegue.
+
+## Formularios y Google Sheets
+Los formularios NO guardan datos en una base de datos por defecto. La API necesita una URL de webhook que acepte POST JSON. En Vercel, abrí **Settings → Environment Variables** y agregá `SHEETS_WEBHOOK_URL` con la URL de tu integración. Después hacé un nuevo deploy.
+
+El webhook recibirá un objeto con `type` (`inscripcion` o `denuncia`) y `data` (campos del formulario). Configurá tu Google Apps Script o servicio intermedio para guardar esos datos en Sheets. No publiques claves privadas en el frontend.
+
+## Personalización
+- Editá textos, navegación, imágenes y contenido en `components/LeagueSite.tsx`.
+- Editá colores, tipografías y estilos en `app/globals.css`.
+- Reemplazá los enlaces genéricos de Discord, Instagram y YouTube por los oficiales.
+- Sustituí los registros ficticios del ranking y completá fechas/resultados antes de presentar la web como oficial.
+
+## Imágenes
+Se utilizan imágenes remotas de Unsplash como material ilustrativo. Para una publicación final, conviene descargarlas y alojarlas en `public/` o reemplazarlas por imágenes propias con permiso de uso.
