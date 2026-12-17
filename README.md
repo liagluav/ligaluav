@@ -1,4 +1,4 @@
-# LPS — Liga de Pilotos Simulados
+# Liga LUAV
 
 Proyecto Next.js preparado para desplegar en Vercel. Diseño inspirado en la grabación facilitada por el usuario, con una estética de simracing oscura, acentos rojos/naranjas y mejoras de navegación y adaptación móvil.
 
