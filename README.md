@@ -1,6 +1,6 @@
 # LUAV — Liga Uruguaya de Automovilismo Virtual
 
-Proyecto Next.js de LUAV preparado para desplegar en Vercel. Diseño inspirado en la grabación facilitada por el usuario, con una estética de simracing oscura, acentos rojos/naranjas y mejoras de navegación y adaptación móvil.
+Proyecto independiente de LUAV (Liga Uruguaya de Automovilismo Virtual), preparado para desplegar en Vercel. Incluye identidad visual, contenidos, fotografías y enlaces oficiales de LUAV.
 
 ## Incluye
 - Inicio y páginas: Inscripciones, Ranking & Safety, Resultados, Calendario y Comisario Deportivo.
@@ -28,6 +28,10 @@ Node.js 20.9 o superior y npm.
 Los formularios NO guardan datos en una base de datos por defecto. La API necesita una URL de webhook que acepte POST JSON. En Vercel, abrí **Settings → Environment Variables** y agregá `SHEETS_WEBHOOK_URL` con la URL de tu integración. Después hacé un nuevo deploy.
 
 El webhook recibirá un objeto con `type` (`inscripcion` o `denuncia`) y `data` (campos del formulario). Configurá tu Google Apps Script o servicio intermedio para guardar esos datos en Sheets. No publiques claves privadas en el frontend.
+
+## Identidad y contenido
+- La marca, los textos, los recursos gráficos y las redes sociales de este proyecto corresponden a LUAV.
+- No se incluyen nombres, logotipos ni referencias textuales a otras ligas.
 
 ## Personalización
 - Editá textos, navegación, imágenes y contenido en `components/LeagueSite.tsx`.
