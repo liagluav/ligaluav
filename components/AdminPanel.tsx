@@ -18,7 +18,6 @@ export default function AdminPanel() {
     try {
       const response = await fetch('/api/admin/registrations', { cache: 'no-store' });
       const data = await response.json();
-      if (response.status === 401) { setAuthenticated(false); setMessage(''); return; }
       if (!response.ok || !data.ok) throw new Error(data.message || 'No se pudieron cargar las inscripciones.');
       setItems(data.registrations || []); setAuthenticated(true);
     } catch (error) { setMessage(error instanceof Error ? error.message : 'Error cargando datos.'); }
