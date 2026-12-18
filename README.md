@@ -42,3 +42,9 @@ Se utilizan imágenes remotas de Unsplash como material ilustrativo. Para una pu
 ## Identidad visual LUAV
 - Logo oficial: `public/luav-logo.webp`
 - Paleta: negro/navy, azul celeste (#298BC7 / #58B7E8), blanco y detalles dorados.
+
+
+Ajustes posteriores:
+- La sección de categoría muestra únicamente el título TURISMO LUAV CLASE 1 (sin el texto de Nueva Categoría 2027 ni la descripción de temporada).
+- La imagen principal de portada utiliza una fotografía del Gol G2 aportada por la organización, en lugar de la imagen anterior.
+- Las páginas interiores usan una fotografía de pista oscurecida como fondo para evitar el fondo negro plano y conservar la legibilidad.

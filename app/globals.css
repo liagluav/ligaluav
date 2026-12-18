@@ -20,3 +20,12 @@
 .car-gallery-grid figure{border:1px solid #303844;border-radius:8px;overflow:hidden;background:#111820}
 .car-gallery-grid img{height:230px}
 @media(max-width:680px){.category-feature{min-height:340px}.car-gallery-grid img{height:190px}.social{flex-wrap:wrap;gap:14px}}
+
+
+/* Fondos fotográficos para las páginas interiores: imagen de pista con velo oscuro para mantener la lectura. */
+body{background:#080c12}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,rgba(5,9,14,.94),rgba(5,9,14,.82) 48%,rgba(5,9,14,.91)),url('/luav/pista-05.jpg') center/cover no-repeat;}
+.page{background:transparent}
+.category-feature-title{font:900 clamp(42px,5vw,58px)/.98 'Barlow Condensed';margin:14px 0;color:#f4f6f8;letter-spacing:.2px}
+.category-feature-title em{font-style:normal;color:#58b7e8}
+@media(max-width:680px){.category-feature-title{font-size:42px}}
