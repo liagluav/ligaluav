@@ -1,54 +1,68 @@
 # LUAV — Liga Uruguaya de Automovilismo Virtual
 
-Proyecto independiente de LUAV (Liga Uruguaya de Automovilismo Virtual), preparado para desplegar en Vercel. Incluye identidad visual, contenidos, fotografías y enlaces oficiales de LUAV.
+Proyecto independiente de LUAV, preparado para desplegar en Vercel. Incluye la web pública, el formulario de inscripciones, el panel privado de administración y la integración con Google Sheets.
 
-## Incluye
-- Inicio y páginas: Inscripciones, Ranking & Safety, Resultados, Calendario y Comisario Deportivo.
-- Navegación responsive, buscador de pilotos y formularios validados.
-- API `/api/submit` preparada para reenviar inscripciones y denuncias a un webhook.
-- Datos de ranking claramente marcados como DEMO; resultados y fechas pendientes de confirmación.
+## Funcionalidades
+- Web pública: Inicio, Inscripciones, Ranking & Safety, Resultados, Calendario y Comisario Deportivo.
+- Inscripciones y denuncias guardadas en Google Sheets.
+- Panel privado en `/admin` para consultar, buscar, filtrar y aprobar/rechazar pilotos.
+- Sesión administrativa firmada en servidor mediante cookie HttpOnly.
 
-## Requisitos
-Node.js 20.9 o superior y npm.
+## 1. Crear la planilla de Google
+1. Creá una planilla nueva en Google Sheets, por ejemplo `LUAV - Gestión de pilotos`.
+2. Copiá el ID de la planilla desde su URL: el texto entre `/d/` y `/edit`.
+3. En la planilla, abrí **Extensiones → Apps Script**.
+4. Copiá el contenido de `scripts/google-apps-script.gs` y pegalo en el editor. Guardá el proyecto.
+5. En Apps Script, abrí **Configuración del proyecto → Propiedades del script** y agregá:
+   - `SPREADSHEET_ID`: el ID de tu planilla.
+   - `LUAV_SHARED_SECRET`: una clave aleatoria larga (mínimo 32 caracteres). Usá el mismo valor en Vercel como `SHEETS_SHARED_SECRET`.
+6. En Apps Script, elegí **Implementar → Nueva implementación → Aplicación web**.
+   - Ejecutar como: **Yo**.
+   - Quién tiene acceso: **Cualquier persona**. El endpoint valida una clave compartida que solo se envía desde el servidor de LUAV; nunca se expone en el navegador.
+7. Implementá y copiá la URL terminada en `/exec`.
 
-## Ejecutar en tu computadora
-1. Descomprimí el ZIP.
-2. Abrí una terminal dentro de la carpeta del proyecto.
-3. Ejecutá `npm install`.
-4. Ejecutá `npm run dev`.
-5. Abrí http://localhost:3000.
+La primera inscripción creará automáticamente las pestañas `Inscripciones` y `Denuncias` con sus encabezados. Las inscripciones empiezan con estado `Pendiente`.
 
-## Publicar en Vercel
-1. Subí todos los archivos a un repositorio nuevo de GitHub.
-2. En Vercel elegí **Add New → Project** e importá ese repositorio.
-3. Dejá Framework Preset en **Next.js** y presioná **Deploy**.
-4. Cada cambio que subas a GitHub generará un nuevo despliegue.
+## 2. Configurar variables en Vercel
+En el proyecto de Vercel: **Settings → Environment Variables**. Agregá estas cuatro variables para Production (y Preview si vas a probar allí):
 
-## Formularios y Google Sheets
-Los formularios NO guardan datos en una base de datos por defecto. La API necesita una URL de webhook que acepte POST JSON. En Vercel, abrí **Settings → Environment Variables** y agregá `SHEETS_WEBHOOK_URL` con la URL de tu integración. Después hacé un nuevo deploy.
+| Variable | Valor |
+|---|---|
+| `SHEETS_WEBHOOK_URL` | URL `/exec` de la Aplicación web de Apps Script |
+| `SHEETS_SHARED_SECRET` | La misma clave `LUAV_SHARED_SECRET` configurada en Apps Script |
+| `ADMIN_PASSWORD` | Una contraseña fuerte y exclusiva para el panel de LUAV |
+| `ADMIN_SESSION_SECRET` | Otra clave aleatoria, distinta, de al menos 32 caracteres |
 
-El webhook recibirá un objeto con `type` (`inscripcion` o `denuncia`) y `data` (campos del formulario). Configurá tu Google Apps Script o servicio intermedio para guardar esos datos en Sheets. No publiques claves privadas en el frontend.
+Después de guardar las variables, hacé un **Redeploy** para que Next.js las tome.
 
-## Identidad y contenido
-- La marca, los textos, los recursos gráficos y las redes sociales de este proyecto corresponden a LUAV.
-- No se incluyen nombres, logotipos ni referencias textuales a otras ligas.
+## 3. Acceder al panel privado
+- Abrí `https://TU-DOMINIO/admin`.
+- Ingresá la contraseña definida en `ADMIN_PASSWORD`.
+- El panel consulta las inscripciones en Sheets y permite filtrarlas por estado, buscarlas y cambiar su estado a `Pendiente`, `Aprobado` o `Rechazado`.
+- La sesión dura 8 horas y se guarda en una cookie HttpOnly; la contraseña no se envía a Google Sheets.
 
-## Personalización
-- Editá textos, navegación, imágenes y contenido en `components/LeagueSite.tsx`.
-- Editá colores, tipografías y estilos en `app/globals.css`.
-- Reemplazá los enlaces genéricos de Discord, Instagram y YouTube por los oficiales. Confirmá circuitos, fechas y horarios con la organización antes de publicarlos.
-- Sustituí los registros ficticios del ranking y completá fechas/resultados antes de presentar la web como oficial.
+No compartas `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` ni `SHEETS_SHARED_SECRET`. No pongas estas claves en archivos del frontend ni las subas a GitHub. Si alguna se expone, reemplazala y actualizá las variables correspondientes.
 
-## Imágenes
-Se utilizan imágenes remotas de Unsplash como material ilustrativo. Para una publicación final, conviene descargarlas y alojarlas en `public/` o reemplazarlas por imágenes propias con permiso de uso.
+## 4. Probar antes de abrir las inscripciones
+1. Configurá primero Apps Script y las variables de Vercel.
+2. Hacé una inscripción de prueba con datos ficticios.
+3. Confirmá que aparece como una fila nueva en la pestaña `Inscripciones` con estado `Pendiente`.
+4. Entrá a `/admin`, aprobá la solicitud de prueba y verificá que el estado cambie en Sheets.
+5. Eliminá la fila de prueba antes de abrir el formulario al público.
 
+## Desarrollo local
+Requisitos: Node.js 20.9 o superior.
 
-## Identidad visual LUAV
-- Logo oficial: `public/luav-logo.webp`
-- Paleta: negro/navy, azul celeste (#298BC7 / #58B7E8), blanco y detalles dorados.
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
+Completá las variables de `.env.local` para probar el guardado real. Abrí `http://localhost:3000`.
 
-Ajustes posteriores:
-- La sección de categoría muestra únicamente el título TURISMO LUAV CLASE 1 (sin el texto de Nueva Categoría 2027 ni la descripción de temporada).
-- La imagen principal de portada utiliza una fotografía del Gol G2 aportada por la organización, en lugar de la imagen anterior.
-- Las páginas interiores usan una fotografía de pista oscurecida como fondo para evitar el fondo negro plano y conservar la legibilidad.
+## Publicación
+Subí los cambios a GitHub y Vercel generará un nuevo despliegue si el repositorio está conectado. La ruta `/admin` no aparece en el menú público y sus APIs verifican la sesión en servidor.
+
+## Contenido
+Los registros de ranking y calendario de ejemplo deben ser sustituidos por información oficial antes de presentar esos apartados como resultados reales.
