@@ -37,3 +37,8 @@ El webhook recibirá un objeto con `type` (`inscripcion` o `denuncia`) y `data` 
 
 ## Imágenes
 Se utilizan imágenes remotas de Unsplash como material ilustrativo. Para una publicación final, conviene descargarlas y alojarlas en `public/` o reemplazarlas por imágenes propias con permiso de uso.
+
+
+## Identidad visual LUAV
+- Logo oficial: `public/luav-logo.webp`
+- Paleta: negro/navy, azul celeste (#298BC7 / #58B7E8), blanco y detalles dorados.

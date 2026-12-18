@@ -1,2 +1,3 @@
 import LeagueSite from '@/components/LeagueSite';
-export default function Home(){ return <LeagueSite section="inicio"/>; }
+const allowed = ['inscripciones','ranking','resultados','calendario','comisario'];
+export default async function SectionPage({ params }: { params: Promise<{section:string}> }) { const {section} = await params; return <LeagueSite section={allowed.includes(section)?section:'inicio'}/>; }
