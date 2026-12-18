@@ -1,6 +1,6 @@
-# LIGA — LIGA URUGUAYA DE AUTOMOVILISMO VIRTUAL
+# LUAV — Liga Uruguaya de Automovilismo Virtual
 
-Proyecto Next.js preparado para desplegar en Vercel. Diseño inspirado en la grabación facilitada por el usuario, con una estética de simracing oscura, acentos rojos/naranjas y mejoras de navegación y adaptación móvil.
+Proyecto Next.js de LUAV preparado para desplegar en Vercel. Diseño inspirado en la grabación facilitada por el usuario, con una estética de simracing oscura, acentos rojos/naranjas y mejoras de navegación y adaptación móvil.
 
 ## Incluye
 - Inicio y páginas: Inscripciones, Ranking & Safety, Resultados, Calendario y Comisario Deportivo.
@@ -32,7 +32,7 @@ El webhook recibirá un objeto con `type` (`inscripcion` o `denuncia`) y `data` 
 ## Personalización
 - Editá textos, navegación, imágenes y contenido en `components/LeagueSite.tsx`.
 - Editá colores, tipografías y estilos en `app/globals.css`.
-- Reemplazá los enlaces genéricos de Discord, Instagram y YouTube por los oficiales.
+- Reemplazá los enlaces genéricos de Discord, Instagram y YouTube por los oficiales. Confirmá circuitos, fechas y horarios con la organización antes de publicarlos.
 - Sustituí los registros ficticios del ranking y completá fechas/resultados antes de presentar la web como oficial.
 
 ## Imágenes
